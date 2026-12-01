@@ -27,17 +27,21 @@ purely for the UI layer.
 
 ## Run it
 
+Requires Node.js 20.19+ or 22.12+ (Vite 8's floor; Node 24 LTS recommended).
+`.npmrc` sets `engine-strict`, so an older Node fails immediately with a
+clear message instead of a confusing missing-native-binding error at build.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Opens at `http://localhost:5173`.
 
 > **Cloning into a cloud-synced folder (Google Drive, OneDrive, Dropbox)?**
-> `npm install` writes tens of thousands of small files for `node_modules`,
+> `npm ci` writes tens of thousands of small files for `node_modules`,
 > and cloud-sync virtual filesystems can choke on that (`TAR_ENTRY_ERROR`,
-> `EBADF`). If you hit that, run `npm install`/`npm run dev` from a plain
+> `EBADF`). If you hit that, run `npm ci`/`npm run dev` from a plain
 > local path instead (e.g. clone the repo outside the synced folder, or into
 > a temp directory) rather than inside the synced one.
 

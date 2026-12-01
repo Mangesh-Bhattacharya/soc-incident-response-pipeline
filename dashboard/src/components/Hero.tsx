@@ -38,7 +38,7 @@ export default function Hero({ onWatch, hasRun, isRunning, autoPlaying }: HeroPr
           <span>live scenarios</span>
         </div>
         <div className="hero-badge">
-          <strong>19</strong>
+          <strong>34</strong>
           <span>tests passing</span>
         </div>
         <div className="hero-badge">

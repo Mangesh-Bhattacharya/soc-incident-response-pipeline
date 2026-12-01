@@ -216,9 +216,11 @@ Full steps: [`n8n/README.md`](n8n/README.md) and [`splunk/alert_webhook_setup.md
 <details>
 <summary><strong>Dashboard only, without Docker</strong></summary>
 
+Requires Node.js 20.19+ or 22.12+ (Vite 8's floor; Node 24 LTS recommended).
+
 ```bash
 cd dashboard
-npm install
+npm ci
 npm run dev
 ```
 

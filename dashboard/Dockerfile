@@ -1,21 +1,21 @@
 # --- Build stage -------------------------------------------------------
-FROM node:20.18-bookworm-slim AS build
+# Node 24 (active LTS). Vite 8 / Rolldown require Node ^20.19 || >=22.12;
+# the old 20.18 pin was below that floor, so npm silently skipped the
+# platform-specific @rolldown/binding-* optional dependency and the build
+# could not find its native bundler. (Node 20 itself is EOL as of 2026-04.)
+FROM node:24.23-bookworm-slim AS build
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install
-
-# Vite 8's bundler (Rolldown) ships its actual engine as a platform-specific
-# optional dependency (@rolldown/binding-<platform>). npm correctly detects
-# linux/x64 here but still doesn't install that package -- confirmed by
-# inspecting node_modules/@rolldown/ in this exact image, which comes up
-# empty of any binding package. That's npm's own documented optional-
-# dependency bug (npm/cli#4828), most likely a libc-detection gap in this
-# minimal Debian image causing npm to skip every libc-tagged optional
-# package rather than assume glibc. Installing the exact matching version
-# explicitly sidesteps whatever heuristic is failing.
-RUN ROLLDOWN_VERSION="$(node -p "require('./node_modules/rolldown/package.json').version")" \
-    && npm install --no-save "@rolldown/binding-linux-x64-gnu@${ROLLDOWN_VERSION}"
+# Install from the committed lockfile with `npm ci`, never a bare
+# `npm install`. Resolving a fresh tree on every build made the image
+# non-reproducible and tripped npm 10.8's arborist crash
+# ("Cannot read properties of null (reading 'edgesOut')"), which is what
+# broke the docker CI job on main. With a supported Node version, the
+# lockfile's @rolldown/binding-* entries let `npm ci` pick the right native
+# binding for whatever architecture builds the image (x64, arm64, ...), so
+# the old hardcoded linux-x64 install is gone.
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --no-audit --no-fund
 
 COPY . .
 RUN npm run build
