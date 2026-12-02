@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import type { CSSProperties } from "react";
 import type { Scenario, Severity } from "../types";
 import { SEVERITY_COLOR } from "../types";
+import Panel from "./Panel";
 
 interface AlertQueueProps {
   scenarios: Scenario[];
@@ -18,44 +19,42 @@ function timeAgo(iso: string) {
 
 export default function AlertQueue({ scenarios, activeId, runningId, onRun }: AlertQueueProps) {
   return (
-    <div className="panel">
-      <p className="panel-title">
-        <span>Splunk Alert Queue</span>
-        <span>{scenarios.length} alerts</span>
-      </p>
+    <Panel title="Splunk alert queue" meta={`${scenarios.length} alerts`} delay={0.14}>
       <div className="alert-list">
         {scenarios.map((scenario) => {
           const severity: Severity = scenario.result.score.severity;
+          const isActive = activeId === scenario.id;
           const isRunning = runningId === scenario.id;
           return (
-            <motion.button
+            <button
               key={scenario.id}
-              className={`alert-item${activeId === scenario.id ? " active" : ""}`}
-              style={{ "--severity-color": SEVERITY_COLOR[severity] } as CSSProperties}
+              className={`alert-item${isActive ? " active" : ""}${isRunning ? " running" : ""}`}
+              style={{ "--sev": SEVERITY_COLOR[severity] } as CSSProperties}
               onClick={() => onRun(scenario)}
-              whileTap={{ scale: 0.98 }}
               disabled={runningId !== null}
+              aria-pressed={isActive}
             >
-              <div className="alert-item-top">
-                <span className="alert-rule">{scenario.label}</span>
-                <span
-                  className="severity-chip"
-                  style={{
-                    color: SEVERITY_COLOR[severity],
-                    background: `${SEVERITY_COLOR[severity]}22`,
-                  }}
-                >
-                  {isRunning ? "Processing…" : severity}
+              {isActive && (
+                <motion.span
+                  layoutId="alert-highlight"
+                  className="alert-highlight"
+                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
+              <span className="alert-content">
+                <span className="alert-top">
+                  <span className="alert-rule">{scenario.label}</span>
+                  <span className="sev">{isRunning ? "Processing" : severity}</span>
                 </span>
-              </div>
-              <span className="alert-meta">
-                {scenario.result.alert.host} · {scenario.result.alert.user} ·{" "}
-                {timeAgo(scenario.result.alert._time)}
+                <span className="alert-meta">
+                  {scenario.result.alert.host} · {scenario.result.alert.user} ·{" "}
+                  {timeAgo(scenario.result.alert._time)}
+                </span>
               </span>
-            </motion.button>
+            </button>
           );
         })}
       </div>
-    </div>
+    </Panel>
   );
 }

@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { animate, motion } from "framer-motion";
+import { useEffect } from "react";
+import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import type { Severity } from "../types";
 import { SEVERITY_COLOR } from "../types";
 
@@ -9,71 +9,74 @@ interface ScoreGaugeProps {
   active: boolean;
 }
 
-const RADIUS = 52;
+const SIZE = 148;
+const CENTER = SIZE / 2;
+const RADIUS = 60;
+const STROKE = 7;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const TICKET_THRESHOLD = 40; // mirrors the pipeline's ticket-creation threshold
+const TRACK = "#262b34";
+
+// Small tick on the ring marking where a score starts creating tickets.
+const thresholdAngle = (TICKET_THRESHOLD / 100) * 2 * Math.PI - Math.PI / 2;
+const tick = {
+  x1: CENTER + (RADIUS - STROKE) * Math.cos(thresholdAngle),
+  y1: CENTER + (RADIUS - STROKE) * Math.sin(thresholdAngle),
+  x2: CENTER + (RADIUS + STROKE) * Math.cos(thresholdAngle),
+  y2: CENTER + (RADIUS + STROKE) * Math.sin(thresholdAngle),
+};
 
 export default function ScoreGauge({ targetScore, severity, active }: ScoreGaugeProps) {
-  const [animatedScore, setAnimatedScore] = useState(0);
+  // The ring and the number both read from one motion value, so the whole
+  // animation runs outside React's render cycle (no per-frame setState).
+  const progress = useMotionValue(0);
+  const offset = useTransform(progress, (v) => CIRCUMFERENCE - (v / 100) * CIRCUMFERENCE);
+  const label = useTransform(progress, (v) => Math.round(v));
 
-  // The effect only drives the external animation; it never resets state
-  // synchronously. An inactive gauge is derived as 0 during render below.
   useEffect(() => {
-    if (!active) return;
-    const controls = animate(0, targetScore, {
-      duration: 0.9,
-      ease: "easeOut",
-      onUpdate: (value) => setAnimatedScore(Math.round(value)),
+    const controls = animate(progress, active ? targetScore : 0, {
+      duration: active ? 1.1 : 0.35,
+      ease: [0.22, 1, 0.36, 1],
     });
-    return () => {
-      controls.stop();
-      // Reset on teardown so re-activating never flashes the previous score.
-      setAnimatedScore(0);
-    };
-  }, [active, targetScore]);
+    return () => controls.stop();
+  }, [active, targetScore, progress]);
 
-  const displayScore = active ? animatedScore : 0;
-
-  const color = active ? SEVERITY_COLOR[severity] : "var(--border)";
-  const offset = CIRCUMFERENCE - (displayScore / 100) * CIRCUMFERENCE;
+  const color = active ? SEVERITY_COLOR[severity] : TRACK;
 
   return (
-    <div className="gauge-wrap">
-      <div style={{ position: "relative", width: 132, height: 132 }}>
-        <svg width="132" height="132" viewBox="0 0 132 132">
-          <circle cx="66" cy="66" r={RADIUS} fill="none" stroke="var(--border)" strokeWidth="10" />
+    <div className="gauge" role="img" aria-label={active ? `Risk score ${targetScore} of 100, ${severity}` : "No score yet"}>
+      <div className="gauge-ring" style={{ width: SIZE, height: SIZE }}>
+        <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}>
+          <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke={TRACK} strokeWidth={STROKE} />
           <motion.circle
-            cx="66"
-            cy="66"
+            cx={CENTER}
+            cy={CENTER}
             r={RADIUS}
             fill="none"
-            stroke={color}
-            strokeWidth="10"
+            strokeWidth={STROKE}
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
-            animate={{ strokeDashoffset: offset }}
-            transition={{ duration: 0.15 }}
-            transform="rotate(-90 66 66)"
+            style={{ strokeDashoffset: offset }}
+            initial={false}
+            animate={{ stroke: color }}
+            transition={{ duration: 0.4 }}
+            transform={`rotate(-90 ${CENTER} ${CENTER})`}
           />
+          <line {...tick} stroke="#6d7482" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <div className="gauge-score">
-            {displayScore}
-            <span style={{ fontSize: "0.9rem", color: "var(--text-dim)" }}>/100</span>
-          </div>
+        <div className="gauge-readout">
+          <motion.span className="gauge-score">{label}</motion.span>
+          <span className="gauge-max">/ 100</span>
         </div>
       </div>
-      <div className="gauge-severity" style={{ color }}>
-        {active ? severity : "—"}
-      </div>
+      <motion.div
+        className="gauge-severity"
+        initial={false}
+        animate={{ color: active ? SEVERITY_COLOR[severity] : "#6d7482", opacity: 1 }}
+        transition={{ duration: 0.3 }}
+      >
+        {active ? severity : "No score"}
+      </motion.div>
     </div>
   );
 }
