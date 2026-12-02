@@ -1,0 +1,56 @@
+name: Pages
+
+# Publishes the dashboard's demo build (canned alerts, same scoring rules, no
+# backend) to GitHub Pages. One-time setup: repo Settings > Pages > Source =
+# "GitHub Actions". Until that is switched on the deploy job cannot publish; it
+# is marked continue-on-error so that does not turn the commit red.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dashboard/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Build demo site
+        working-directory: dashboard
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_DEMO_ONLY: "true"
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dashboard/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
