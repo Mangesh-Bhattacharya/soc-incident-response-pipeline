@@ -3,10 +3,16 @@ import { LogoMark } from "./icons";
 import { EASE_OUT } from "../motion";
 
 interface HeaderProps {
-  live: boolean;
+  repoUrl: string;
 }
 
-export default function Header({ live }: HeaderProps) {
+const LINKS = [
+  { href: "#console", label: "Console" },
+  { href: "#scoring", label: "Scoring" },
+  { href: "#run", label: "Run it" },
+];
+
+export default function Header({ repoUrl }: HeaderProps) {
   return (
     <motion.header
       className="header"
@@ -14,19 +20,22 @@ export default function Header({ live }: HeaderProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: EASE_OUT }}
     >
-      <div className="brand">
+      <a className="brand" href="#top" aria-label="SOC Triage Console, back to top">
         <span className="brand-mark">
-          <LogoMark width={22} height={22} />
+          <LogoMark width={20} height={20} />
         </span>
-        <div>
-          <h1>SOC Triage Console</h1>
-          <p className="brand-sub">Detect, enrich, score, ticket</p>
-        </div>
-      </div>
-      <div className={`status${live ? " status-live" : ""}`} role="status">
-        <span className="status-dot" />
-        {live ? "Live backend connected" : "Demo mode: canned scenarios, real scoring rules"}
-      </div>
+        <span className="brand-name">soc-triage</span>
+      </a>
+      <nav className="nav" aria-label="Sections">
+        {LINKS.map((link) => (
+          <a key={link.href} href={link.href}>
+            {link.label}
+          </a>
+        ))}
+        <a className="btn btn-primary btn-sm" href={repoUrl} target="_blank" rel="noreferrer">
+          View on GitHub
+        </a>
+      </nav>
     </motion.header>
   );
 }

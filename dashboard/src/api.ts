@@ -7,7 +7,12 @@ import type { PipelineResult, SplunkAlert } from "./types";
 // when running `vite dev` against a backend on a different port.
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
+// The GitHub Pages build is a static demo with no backend to find, so it skips
+// the probe instead of logging a guaranteed 404 on every page load.
+const DEMO_ONLY = import.meta.env.VITE_DEMO_ONLY === "true";
+
 export async function checkBackendHealth(timeoutMs = 1500): Promise<boolean> {
+  if (DEMO_ONLY) return false;
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Scoring from "./components/Scoring";
+import RunIt from "./components/RunIt";
 import AlertQueue from "./components/AlertQueue";
 import PipelineFlow from "./components/PipelineFlow";
 import ScoreGauge from "./components/ScoreGauge";
@@ -130,14 +132,22 @@ export default function App() {
   const alert = result?.alert;
 
   return (
-    <div className="app-shell">
-      <Header live={live} />
+    <div className="app-shell" id="top">
+      <Header repoUrl={REPO_URL} />
       <Hero
         onWatch={() => handleRun(heroTarget)}
         hasRun={processed > 0}
         isRunning={Boolean(runningId)}
         autoPlaying={autoPlaying}
       />
+
+      <div className="console-bar" id="console">
+        <h2>Live console</h2>
+        <div className={`status${live ? " status-live" : ""}`} role="status">
+          <span className="status-dot" />
+          {live ? "Live backend connected" : "Demo mode: canned scenarios, real scoring rules"}
+        </div>
+      </div>
 
       <div className="layout-grid">
         <AlertQueue scenarios={scenarios} activeId={activeId} runningId={runningId} onRun={handleRun} />
@@ -218,6 +228,9 @@ export default function App() {
         avgScore={avgScore}
         highestSeverity={highestSeverity}
       />
+
+      <Scoring />
+      <RunIt repoUrl={REPO_URL} />
 
       <footer className="footer">
         <p>
