@@ -5,4 +5,4 @@ pytest>=9.1.1
 # keeps plain httpx until that matrix entry is dropped.
 httpx2>=2.17.0; python_version >= "3.11"
 httpx>=0.28.1; python_version < "3.11"
-ruff>=0.16.7
+ruff>=0.17.6
