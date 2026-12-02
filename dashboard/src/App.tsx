@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import AlertQueue from "./components/AlertQueue";
@@ -7,10 +8,17 @@ import ScoreGauge from "./components/ScoreGauge";
 import EnrichmentPanel from "./components/EnrichmentPanel";
 import TicketPanel from "./components/TicketPanel";
 import StatsStrip from "./components/StatsStrip";
+import Panel from "./components/Panel";
+import { EASE_OUT } from "./motion";
+import { ArrowIcon } from "./components/icons";
 import { SCENARIOS } from "./data/scenarios";
 import { checkBackendHealth, processAlertLive } from "./api";
 import type { PipelineResult, Scenario, Stage } from "./types";
 import { STAGE_ORDER } from "./types";
+
+const REPO_URL = "https://github.com/Mangesh-Bhattacharya/soc-incident-response-pipeline";
+
+const shortHash = (hash: string) => `${hash.slice(0, 10)}...${hash.slice(-6)}`;
 
 const STAGE_DELAYS_MS: Record<Stage, number> = {
   idle: 0,
@@ -116,9 +124,10 @@ export default function App() {
   const severityRank: Record<string, number> = { CRITICAL: 4, HIGH: 3, MEDIUM: 2, LOW: 1, INFO: 0 };
   const highestSeverity = processed
     ? history.reduce((worst, r) => (severityRank[r.score.severity] > severityRank[worst] ? r.score.severity : worst), "INFO")
-    : "—";
+    : "-";
 
   const heroTarget = scenarios.find((s) => s.id === activeId) ?? scenarios[0];
+  const alert = result?.alert;
 
   return (
     <div className="app-shell">
@@ -133,39 +142,71 @@ export default function App() {
       <div className="layout-grid">
         <AlertQueue scenarios={scenarios} activeId={activeId} runningId={runningId} onRun={handleRun} />
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div className="stack">
           <PipelineFlow stage={stage} />
 
-          <div className="panel">
-            <p className="panel-title">
-              <span>Risk Score</span>
-              {result && <span>{result.alert.rule_name}</span>}
-            </p>
-            <ScoreGauge
-              targetScore={result?.score.score ?? 0}
-              severity={result?.score.severity ?? "INFO"}
-              active={showScore && Boolean(result)}
-            />
-            {result && showScore && (
-              <ul className="reasons-list">
-                {result.score.reasons.map((reason) => (
-                  <li key={reason}>{reason}</li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <Panel title="Risk score" meta={alert?.rule_name} delay={0.26}>
+            <div className="score-layout">
+              <ScoreGauge
+                targetScore={result?.score.score ?? 0}
+                severity={result?.score.severity ?? "INFO"}
+                active={showScore && Boolean(result)}
+              />
+              <div className="score-detail">
+                {alert ? (
+                  <dl className="facts">
+                    <div>
+                      <dt>Host</dt>
+                      <dd>{alert.host}</dd>
+                    </div>
+                    <div>
+                      <dt>User</dt>
+                      <dd>{alert.user}</dd>
+                    </div>
+                    <div>
+                      <dt>Source IP</dt>
+                      <dd>{alert.src_ip ?? "-"}</dd>
+                    </div>
+                    <div>
+                      <dt>File hash</dt>
+                      <dd title={alert.file_hash}>{alert.file_hash ? shortHash(alert.file_hash) : "-"}</dd>
+                    </div>
+                  </dl>
+                ) : (
+                  <p className="placeholder">Select an alert from the queue to begin triage.</p>
+                )}
+                <AnimatePresence>
+                  {result && showScore && (
+                    <motion.ul
+                      className="reasons"
+                      initial="hidden"
+                      animate="show"
+                      variants={{ show: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } } }}
+                    >
+                      {result.score.reasons.map((reason) => (
+                        <motion.li
+                          key={reason}
+                          variants={{ hidden: { opacity: 0, x: -8 }, show: { opacity: 1, x: 0 } }}
+                          transition={{ duration: 0.35, ease: EASE_OUT }}
+                        >
+                          {reason}
+                        </motion.li>
+                      ))}
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+          </Panel>
 
-          <div className="panel">
-            <p className="panel-title">
-              <span>Enrichment</span>
-            </p>
+          <Panel title="Enrichment" delay={0.32}>
             <EnrichmentPanel
               virustotal={result?.enrichment.virustotal}
               abuseipdb={result?.enrichment.abuseipdb}
               showVt={showVt}
               showAbuse={showAbuse}
             />
-          </div>
+          </Panel>
 
           <TicketPanel ticket={result?.ticket} score={result?.score} visible={showTicket} />
         </div>
@@ -178,26 +219,17 @@ export default function App() {
         highestSeverity={highestSeverity}
       />
 
-      <footer className="cta-footer">
-        <div>
-          <p className="cta-footer-title">Want this running against your own Splunk, Jira, and threat feeds?</p>
-          <p className="footer-note" style={{ margin: 0 }}>
-            Every number above follows the same scoring rules as{" "}
-            <a href="https://github.com/Mangesh-Bhattacharya/soc-incident-response-pipeline" target="_blank" rel="noreferrer">
-              the real pipeline
-            </a>
-            {live
-              ? " — currently running against the live Python backend."
-              : ". Demo mode: canned scenarios, no backend required."}
-          </p>
-        </div>
-        <a
-          className="btn-primary"
-          href="https://github.com/Mangesh-Bhattacharya/soc-incident-response-pipeline"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Explore the repo →
+      <footer className="footer">
+        <p>
+          Every number above follows the same scoring rules as{" "}
+          <a href={REPO_URL} target="_blank" rel="noreferrer">
+            the real pipeline
+          </a>
+          {live ? ", currently running against the live Python backend." : ". Demo mode: canned scenarios, no backend required."}
+        </p>
+        <a className="btn btn-ghost" href={REPO_URL} target="_blank" rel="noreferrer">
+          Explore the repo
+          <ArrowIcon width={16} height={16} />
         </a>
       </footer>
     </div>

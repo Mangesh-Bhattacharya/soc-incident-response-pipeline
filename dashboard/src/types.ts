@@ -85,10 +85,12 @@ export const STAGE_ORDER: Stage[] = [
   "done",
 ];
 
+// Muted, print-safe severity palette: distinguishable by hue and lightness
+// while staying calm enough for a dark, low-chroma interface.
 export const SEVERITY_COLOR: Record<Severity, string> = {
-  CRITICAL: "#ff4d5e",
-  HIGH: "#ff9f43",
-  MEDIUM: "#ffd43b",
-  LOW: "#5dd6a8",
-  INFO: "#6c8eff",
+  CRITICAL: "#a8322d",
+  HIGH: "#c96a22",
+  MEDIUM: "#b08a26",
+  LOW: "#3f7ea6",
+  INFO: "#6b7494",
 };

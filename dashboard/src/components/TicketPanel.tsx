@@ -1,6 +1,9 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import type { ScoreResult, TicketResult } from "../types";
 import { SEVERITY_COLOR } from "../types";
+import { FileIcon, TicketIcon } from "./icons";
+import { EASE_OUT } from "../motion";
+import Panel from "./Panel";
 
 interface TicketPanelProps {
   ticket?: TicketResult;
@@ -10,56 +13,46 @@ interface TicketPanelProps {
 
 export default function TicketPanel({ ticket, score, visible }: TicketPanelProps) {
   return (
-    <div className="panel">
-      <p className="panel-title">
-        <span>Outcome</span>
-      </p>
+    <Panel title="Outcome" delay={0.38}>
       <AnimatePresence mode="wait">
         {visible && ticket && score ? (
           <motion.div
             key={ticket.created ? "created" : "skipped"}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="ticket-card"
+            className="outcome"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: EASE_OUT }}
           >
-            <div
-              className="ticket-icon"
-              style={{
-                background: ticket.created ? "rgba(79, 209, 197, 0.15)" : "rgba(138, 147, 166, 0.15)",
-                color: ticket.created ? "var(--accent)" : "var(--text-dim)",
-              }}
-            >
-              {ticket.created ? "🎫" : "📝"}
-            </div>
+            <span className={`outcome-icon${ticket.created ? " outcome-created" : ""}`}>
+              {ticket.created ? <TicketIcon width={18} height={18} /> : <FileIcon width={18} height={18} />}
+            </span>
             <div>
-              <p className="ticket-title">
-                {ticket.created
-                  ? `Jira ticket ${ticket.issue_key} created`
-                  : "No ticket created — logged only"}
+              <p className="outcome-title">
+                {ticket.created ? `Jira ticket ${ticket.issue_key} created` : "No ticket created, logged only"}
               </p>
-              <p className="ticket-body">
+              <p className="outcome-body">
                 {ticket.created ? (
                   <>
-                    Priority <strong style={{ color: SEVERITY_COLOR[score.severity] }}>{score.jira_priority}</strong>
+                    Priority{" "}
+                    <strong style={{ color: SEVERITY_COLOR[score.severity] }}>{score.jira_priority}</strong>
                     {" · "}
                     <a href={ticket.issue_url ?? "#"} target="_blank" rel="noreferrer">
-                      view issue
+                      View issue
                     </a>
                   </>
                 ) : (
-                  `Score ${score.score}/100 stayed below the ticket-creation threshold (40) — still recorded in the audit log for review.`
+                  `Score ${score.score}/100 stayed below the ticket-creation threshold (40). It is still recorded in the audit log for review.`
                 )}
               </p>
             </div>
           </motion.div>
         ) : (
-          <div className="empty-card">
-            <span className="empty-icon">🎫</span>
-            Run an alert through the pipeline to see the outcome
-          </div>
+          <motion.p key="waiting" className="placeholder" exit={{ opacity: 0 }}>
+            Run an alert through the pipeline to see the outcome.
+          </motion.p>
         )}
       </AnimatePresence>
-    </div>
+    </Panel>
   );
 }
