@@ -15,7 +15,7 @@ const RADIUS = 60;
 const STROKE = 7;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const TICKET_THRESHOLD = 40; // mirrors the pipeline's ticket-creation threshold
-const TRACK = "#262b34";
+const TRACK = "#ddd7c9";
 
 // Small tick on the ring marking where a score starts creating tickets.
 const thresholdAngle = (TICKET_THRESHOLD / 100) * 2 * Math.PI - Math.PI / 2;
@@ -62,7 +62,7 @@ export default function ScoreGauge({ targetScore, severity, active }: ScoreGauge
             transition={{ duration: 0.4 }}
             transform={`rotate(-90 ${CENTER} ${CENTER})`}
           />
-          <line {...tick} stroke="#6d7482" strokeWidth="1.5" strokeLinecap="round" />
+          <line {...tick} stroke="#7d756a" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
         <div className="gauge-readout">
           <motion.span className="gauge-score">{label}</motion.span>
@@ -72,7 +72,7 @@ export default function ScoreGauge({ targetScore, severity, active }: ScoreGauge
       <motion.div
         className="gauge-severity"
         initial={false}
-        animate={{ color: active ? SEVERITY_COLOR[severity] : "#6d7482", opacity: 1 }}
+        animate={{ color: active ? SEVERITY_COLOR[severity] : "#7d756a", opacity: 1 }}
         transition={{ duration: 0.3 }}
       >
         {active ? severity : "No score"}

@@ -1,23 +1,26 @@
 /* ------------------------------------------------------------------ tokens */
 :root {
-  --bg: #0b0d10;
-  --surface: #111418;
-  --surface-2: #171b21;
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --text: #eceef2;
-  --text-2: #9aa1ad;
-  --text-3: #6d7482;
-  --accent: #5fd3bc;
-  --accent-soft: rgba(95, 211, 188, 0.14);
-  --critical: #f0616b;
-  --high: #f2a65a;
-  --medium: #e6c65f;
-  --radius: 14px;
-  --radius-sm: 9px;
+  --bg: #eae6dc;
+  --grid: #e2ddd1;
+  --surface: #fbfaf7;
+  --surface-2: #ece8dd;
+  --line: #d4cdbe;
+  --line-strong: #c2b9a6;
+  --text: #1f1c17;
+  --text-2: #4a453c;
+  --text-3: #7d756a;
+  --accent: #3f7a4a;
+  --accent-soft: rgba(63, 122, 74, 0.13);
+  --critical: #a8322d;
+  --high: #c96a22;
+  --medium: #b08a26;
+  --radius: 16px;
+  --radius-sm: 8px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--sans);
+  color-scheme: light;
 }
 
 * {
@@ -32,22 +35,15 @@ body,
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--text);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: "cv11", "ss01";
-}
-
-/* One soft wash of accent at the top edge; everything else stays flat. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(60rem 28rem at 50% -12%, rgba(95, 211, 188, 0.07), transparent 70%);
 }
 
 ::selection {
@@ -60,6 +56,13 @@ h3,
 h4,
 p {
   margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--mono);
 }
 
 a {
@@ -100,6 +103,8 @@ button {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
@@ -114,19 +119,20 @@ button {
   width: 38px;
   height: 38px;
   border: 1px solid var(--line-strong);
-  border-radius: 11px;
+  border-radius: 9px;
   background: var(--surface);
-  color: var(--accent);
+  color: var(--text);
 }
 
 .brand h1 {
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .brand-sub {
-  font-size: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
   color: var(--text-3);
 }
 
@@ -139,7 +145,8 @@ button {
   border-radius: 999px;
   background: var(--surface);
   color: var(--text-2);
-  font-size: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
 }
 
 .status-dot {
@@ -178,20 +185,17 @@ button {
 }
 
 .hero h2 {
-  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  background: linear-gradient(180deg, #ffffff 30%, #a3abb8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  color: var(--text);
 }
 
 .hero-copy > p:not(.hero-hint) {
-  margin-top: 14px;
+  margin-top: 16px;
   color: var(--text-2);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
 }
 
@@ -204,6 +208,7 @@ button {
 
 .hero-hint {
   margin-top: 14px;
+  font-family: var(--mono);
   font-size: 12px;
   color: var(--text-3);
 }
@@ -220,6 +225,7 @@ button {
 }
 
 .hero-stat strong {
+  font-family: var(--mono);
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -227,6 +233,7 @@ button {
 }
 
 .hero-stat span {
+  font-family: var(--mono);
   font-size: 12px;
   color: var(--text-3);
 }
@@ -240,8 +247,9 @@ button {
   padding: 0 16px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
   text-decoration: none;
   transition:
     background 0.2s,
@@ -264,11 +272,11 @@ button {
 
 .btn-primary {
   background: var(--text);
-  color: #0b0d10;
+  color: var(--bg);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #ffffff;
+  background: #3a352b;
 }
 
 .btn-primary:disabled {
@@ -308,9 +316,10 @@ button {
 
 .panel {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   padding: 20px;
+  box-shadow: 0 12px 34px -28px rgba(40, 34, 24, 0.55);
 }
 
 .panel-head {
@@ -322,15 +331,16 @@ button {
 }
 
 .panel-title {
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--text-3);
+  letter-spacing: 0.02em;
+  color: var(--text);
 }
 
 .panel-meta {
-  font-size: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
   color: var(--text-3);
   text-align: right;
   overflow: hidden;
@@ -365,7 +375,7 @@ button {
 }
 
 .alert-item:hover:not(:disabled):not(.active) {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(31, 28, 23, 0.04);
 }
 
 .alert-item:disabled:not(.active) {
@@ -381,6 +391,7 @@ button {
   position: absolute;
   inset: 0;
   border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--sev, var(--line-strong));
   border-radius: 10px;
   background: var(--surface-2);
 }
@@ -408,7 +419,7 @@ button {
 .alert-meta {
   font-size: 11px;
   color: var(--text-3);
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--mono);
 }
 
 .sev {
@@ -416,10 +427,10 @@ button {
   align-items: center;
   gap: 6px;
   flex: none;
+  font-family: var(--mono);
   font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--sev);
   padding-top: 2px;
 }
@@ -507,13 +518,14 @@ button {
 }
 
 .step-done .step-node {
-  color: #0b0d10;
+  color: var(--surface);
   border-color: var(--accent);
   background: var(--accent);
 }
 
 .step-label {
-  font-size: 12.5px;
+  font-family: var(--mono);
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-2);
   transition: color 0.3s;
@@ -575,6 +587,7 @@ button {
 }
 
 .gauge-score {
+  font-family: var(--mono);
   font-size: 38px;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -589,9 +602,10 @@ button {
 }
 
 .gauge-severity {
+  font-family: var(--mono);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -617,8 +631,8 @@ button {
 
 .facts dd {
   margin: 0;
-  font-size: 13px;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-family: var(--mono);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -676,7 +690,7 @@ button {
   gap: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--text-2);
+  color: var(--text);
 }
 
 .card h4 svg {
@@ -691,6 +705,7 @@ button {
 }
 
 .card-figure strong {
+  font-family: var(--mono);
   font-size: 28px;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -782,12 +797,13 @@ button {
 
 .outcome-created {
   color: var(--accent);
-  border-color: rgba(95, 211, 188, 0.4);
+  border-color: rgba(63, 122, 74, 0.4);
   background: var(--accent-soft);
 }
 
 .outcome-title {
-  font-size: 14px;
+  font-family: var(--mono);
+  font-size: 13.5px;
   font-weight: 600;
 }
 
@@ -802,7 +818,7 @@ button {
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -816,6 +832,7 @@ button {
 }
 
 .stat-value {
+  font-family: var(--mono);
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -824,6 +841,7 @@ button {
 
 .stat-label {
   margin-top: 2px;
+  font-family: var(--mono);
   font-size: 12px;
   color: var(--text-3);
 }
