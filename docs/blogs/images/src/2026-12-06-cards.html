@@ -1,0 +1,177 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--bg:#0b1220;--panel:#111b30;--line:#26364f;--text:#e8edf5;--mute:#93a3bb;--teal:#2dd4bf;--blue:#60a5fa;--red:#f87171;--amber:#fbbf24;--green:#4ade80}
+*{box-sizing:border-box;margin:0}
+body{background:#05080f;font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;color:var(--text)}
+.card{width:1400px;background:var(--bg);position:relative;overflow:hidden;margin-bottom:40px}
+svg{display:block}
+text{font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{fill:var(--mute)}
+.mono{font-family:"JetBrains Mono","DejaVu Sans Mono",Menlo,monospace}
+</style></head><body>
+
+<!-- 1 HERO -->
+<div class="card" id="hero" style="height:700px">
+<svg width="1400" height="700" viewBox="0 0 1400 700">
+ <defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#15223a" stroke-width="1"/></pattern>
+ </defs>
+ <rect width="1400" height="700" fill="url(#grid)"/>
+ <text x="70" y="110" font-size="24" font-weight="600" style="fill:#2dd4bf;letter-spacing:3px">SOC INCIDENT RESPONSE PIPELINE</text>
+ <text x="70" y="195" font-size="52" font-weight="800">One PR, three fixes.</text>
+ <text x="70" y="262" font-size="52" font-weight="800" style="fill:#2dd4bf">The badge was lying.</text>
+ <text x="70" y="330" font-size="24" class="m">Docker CI repaired, nginx headers restored, dashboard</text>
+ <text x="70" y="365" font-size="24" class="m">redesigned &#8212; and its own test count now checks itself.</text>
+
+ <g font-size="18" font-weight="700">
+  <rect x="70" y="430" width="230" height="56" rx="28" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="98" cy="458" r="7" fill="#2dd4bf"/>
+  <text x="118" y="465">Docker CI, fixed</text>
+
+  <rect x="316" y="430" width="230" height="56" rx="28" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="344" cy="458" r="7" fill="#2dd4bf"/>
+  <text x="364" y="465">nginx headers, fixed</text>
+
+  <rect x="562" y="430" width="270" height="56" rx="28" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="590" cy="458" r="7" fill="#2dd4bf"/>
+  <text x="610" y="465">Dashboard, redesigned</text>
+ </g>
+
+ <path d="M1180 170 L1270 200 L1270 300 C1270 350 1235 380 1180 400 C1125 380 1090 350 1090 300 L1090 200 Z" fill="#111b30" stroke="url(#g1)" stroke-width="5"/>
+ <path d="M1140 280 L1170 312 L1230 240" stroke="#2dd4bf" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="1180" y="440" font-size="18" text-anchor="middle" class="m">34 tests passing</text>
+
+ <g font-size="19" font-weight="600" text-anchor="middle">
+  <rect x="1030" y="480" width="150" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="1105" y="509">Docker</text>
+  <rect x="1200" y="480" width="150" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="1275" y="509">nginx</text>
+  <rect x="1030" y="536" width="150" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="1105" y="565">Vite 8</text>
+  <rect x="1200" y="536" width="150" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="1275" y="565">React</text>
+ </g>
+ <text x="70" y="650" font-size="19" class="m">github.com/Mangesh-Bhattacharya/soc-incident-response-pipeline</text>
+</svg></div>
+
+<!-- 2 ARCHITECTURE / FLOW -->
+<div class="card" id="architecture" style="height:760px">
+<svg width="1400" height="760" viewBox="0 0 1400 760">
+ <defs><marker id="af" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93a3bb"/></marker></defs>
+ <text x="60" y="64" font-size="32" font-weight="800">Two silent failures, same shape</text>
+ <text x="60" y="98" font-size="20" class="m">Both bugs produced no error message; both were invisible unless you checked the output by hand</text>
+
+ <!-- Docker build row -->
+ <text x="60" y="155" font-size="22" font-weight="700" style="fill:#60a5fa">Docker build: Node version below Vite 8's floor</text>
+ <rect x="60" y="178" width="380" height="110" rx="12" fill="#111b30" stroke="#f87171" stroke-width="2.5"/>
+ <text x="84" y="212" font-size="18" font-weight="700">node:20.18-bookworm-slim</text>
+ <text x="84" y="240" class="m" font-size="16">below required ^20.19 / &gt;=22.12</text>
+ <text x="84" y="264" class="m" font-size="16">npm skips @rolldown/binding-*</text>
+ <line x1="460" y1="233" x2="560" y2="233" stroke="#93a3bb" stroke-width="3" marker-end="url(#af)"/>
+ <rect x="570" y="178" width="380" height="110" rx="12" fill="#111b30" stroke="#f87171" stroke-width="2.5"/>
+ <text x="594" y="212" font-size="18" font-weight="700">manual binding patch</text>
+ <text x="594" y="240" class="m" font-size="16">reads version, installs</text>
+ <text x="594" y="264" class="m" font-size="16">linux-x64 only &#8212; arch-locked</text>
+ <line x1="970" y1="233" x2="1070" y2="233" stroke="#93a3bb" stroke-width="3" marker-end="url(#af)"/>
+ <rect x="1080" y="178" width="260" height="110" rx="12" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+ <text x="1104" y="212" font-size="18" font-weight="700" style="fill:#2dd4bf">node:24.23 + npm ci</text>
+ <text x="1104" y="240" class="m" font-size="16">meets the floor,</text>
+ <text x="1104" y="264" class="m" font-size="16">reproducible, any arch</text>
+
+ <!-- nginx row -->
+ <text x="60" y="360" font-size="22" font-weight="700" style="fill:#60a5fa">nginx: add_header in a location block discards the server block's</text>
+ <rect x="60" y="384" width="560" height="200" rx="12" fill="#111b30" stroke="#f87171" stroke-width="2.5"/>
+ <text x="84" y="416" font-size="16" class="mono">server {</text>
+ <text x="104" y="442" font-size="16" class="mono m">add_header X-Frame-Options DENY;</text>
+ <text x="104" y="466" font-size="16" class="mono m">add_header Referrer-Policy ...;</text>
+ <text x="84" y="494" font-size="16" class="mono">  location ~* \.(js|css|...)$ {</text>
+ <text x="104" y="520" font-size="16" class="mono" style="fill:#f87171">add_header Cache-Control ...;</text>
+ <text x="84" y="552" font-size="15" class="m">}  &#8592; the two headers above vanish here</text>
+ <line x1="650" y1="484" x2="750" y2="484" stroke="#93a3bb" stroke-width="3" marker-end="url(#af)"/>
+ <rect x="760" y="384" width="580" height="200" rx="12" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+ <text x="784" y="416" font-size="16" class="mono">location ~* \.(js|css|...)$ {</text>
+ <text x="804" y="442" font-size="16" class="mono" style="fill:#2dd4bf">add_header X-Frame-Options DENY always;</text>
+ <text x="804" y="466" font-size="16" class="mono" style="fill:#2dd4bf">add_header Referrer-Policy ... always;</text>
+ <text x="804" y="490" font-size="16" class="mono" style="fill:#2dd4bf">add_header Cache-Control ... always;</text>
+ <text x="784" y="552" font-size="15" class="m">}  &#8592; all headers now repeated per-location</text>
+
+ <text x="60" y="636" font-size="19" class="m">Neither bug threw an error. The Docker job failed CI loudly; the nginx bug would have shipped silently without this PR.</text>
+ <text x="60" y="670" font-size="19" class="m">Verified: `npm ci &amp;&amp; npm run build` succeeds on Node 22.23 (vite v8.3.0, 439 modules, built in 324ms).</text>
+</svg></div>
+
+<!-- 3 TEST STATS -->
+<div class="card" id="teststats" style="height:560px">
+<svg width="1400" height="560" viewBox="0 0 1400 560">
+ <text x="60" y="70" font-size="36" font-weight="800">Every claim checked against real output</text>
+ <text x="60" y="108" font-size="22" class="m">pytest -v, ruff check, and npm run build &#8212; run just now against this commit</text>
+
+ <g font-size="22">
+  <rect x="60" y="160" width="330" height="200" rx="14" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="86" y="204" class="m" font-size="18">pytest tests/ -v</text>
+  <text x="86" y="272" font-size="52" font-weight="800" style="fill:#2dd4bf">34</text>
+  <text x="170" y="272" font-size="22" class="m">passed</text>
+  <text x="86" y="310" font-size="17" class="m">in 1.81s, 0 failed, 0 skipped</text>
+  <text x="86" y="334" font-size="17" class="m">includes the new badge self-check</text>
+
+  <rect x="420" y="160" width="330" height="200" rx="14" fill="#111b30" stroke="#60a5fa" stroke-width="2.5"/>
+  <text x="446" y="204" class="m" font-size="18">ruff check .</text>
+  <text x="446" y="272" font-size="34" font-weight="800" style="fill:#60a5fa">All checks</text>
+  <text x="446" y="306" font-size="34" font-weight="800" style="fill:#60a5fa">passed!</text>
+  <text x="446" y="340" font-size="17" class="m">gates every PR, this one included</text>
+
+  <rect x="780" y="160" width="560" height="200" rx="14" fill="#111b30" stroke="#26364f"/>
+  <text x="806" y="204" class="m" font-size="18">npm ci &amp;&amp; npm run build (dashboard)</text>
+  <text x="806" y="270" font-size="44" font-weight="800">439</text>
+  <text x="935" y="270" font-size="20" class="m">modules transformed</text>
+  <text x="806" y="310" font-size="17" class="m">vite v8.3.0, built in 324ms, Node 22.23 (meets ^20.19/&gt;=22.12 floor)</text>
+  <text x="806" y="336" font-size="17" class="m">confirms the Docker build's Node bump actually works</text>
+ </g>
+
+ <text x="60" y="420" font-size="20" font-weight="700">29 files changed this PR &#8212; 1,472 insertions(+), 805 deletions(-)</text>
+ <text x="60" y="454" font-size="18" class="m">Badge in Hero.tsx now reads 34, matching the collected count exactly &#8212; because the self-check is one of the 34.</text>
+</svg></div>
+
+<!-- 4 DIFFSTAT -->
+<div class="card" id="diffstat" style="height:620px">
+<svg width="1400" height="620" viewBox="0 0 1400 620">
+ <text x="60" y="68" font-size="34" font-weight="800">Where the 1,472 insertions went</text>
+ <text x="60" y="104" font-size="21" class="m">git show --numstat on this PR's merge commit, grouped by area</text>
+ <g id="bars"></g>
+ <text x="60" y="580" font-size="18" class="m">Styling absorbed half the diff; the new self-check test is 41 lines for a badge that had drifted by 14 tests.</text>
+</svg>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const svg=document.querySelector('#diffstat svg');
+const rows=[
+ {label:"Dashboard styling (index.css)", ins:717, del:375},
+ {label:"Dashboard components (tsx/ts)", ins:570, del:335},
+ {label:"CI / Docker / build config", ins:144, del:95},
+ {label:"New test (test_dashboard_claims.py)", ins:41, del:0},
+];
+const x0=460, maxw=760, rowH=100, top=150;
+const maxVal = Math.max(...rows.map(r=>r.ins+r.del));
+rows.forEach((r,i)=>{
+ const y = top + i*rowH;
+ const t = document.createElementNS(NS,'text');
+ t.setAttribute('x', 50); t.setAttribute('y', y+10); t.setAttribute('font-size','19'); t.setAttribute('text-anchor','end'); t.setAttribute('font-weight','600');
+ t.textContent = r.label; t.setAttribute('transform', `translate(400,0)`);
+ svg.appendChild(t);
+ const scale = maxw / maxVal;
+ const insW = r.ins*scale, delW = r.del*scale;
+ const insRect = document.createElementNS(NS,'rect');
+ insRect.setAttribute('x',x0); insRect.setAttribute('y', y-28); insRect.setAttribute('width', insW); insRect.setAttribute('height', 24); insRect.setAttribute('rx',4); insRect.setAttribute('fill','#2dd4bf');
+ svg.appendChild(insRect);
+ const delRect = document.createElementNS(NS,'rect');
+ delRect.setAttribute('x',x0); delRect.setAttribute('y', y+4); delRect.setAttribute('width', delW); delRect.setAttribute('height', 24); delRect.setAttribute('rx',4); delRect.setAttribute('fill','#f87171');
+ svg.appendChild(delRect);
+ const insLbl = document.createElementNS(NS,'text');
+ insLbl.setAttribute('x', x0+insW+12); insLbl.setAttribute('y', y-10); insLbl.setAttribute('font-size','16'); insLbl.setAttribute('fill','#2dd4bf');
+ insLbl.textContent = '+'+r.ins; svg.appendChild(insLbl);
+ const delLbl = document.createElementNS(NS,'text');
+ delLbl.setAttribute('x', x0+delW+12); delLbl.setAttribute('y', y+22); delLbl.setAttribute('font-size','16'); delLbl.setAttribute('fill','#f87171');
+ delLbl.textContent = '-'+r.del; svg.appendChild(delLbl);
+});
+})();
+</script>
+</div>
+
+</body></html>
