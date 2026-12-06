@@ -3,7 +3,7 @@
 # the old 20.18 pin was below that floor, so npm silently skipped the
 # platform-specific @rolldown/binding-* optional dependency and the build
 # could not find its native bundler. (Node 20 itself is EOL as of 2026-04.)
-FROM node:24.23-bookworm-slim AS build
+FROM node:26.14-bookworm-slim AS build
 WORKDIR /app
 
 # Install from the committed lockfile with `npm ci`, never a bare
