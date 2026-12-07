@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--bg:#0b1220;--panel:#111b30;--line:#26364f;--text:#e8edf5;--mute:#93a3bb;--teal:#2dd4bf;--blue:#60a5fa;--red:#f87171;--amber:#fbbf24;--green:#4ade80}
+*{box-sizing:border-box;margin:0}
+body{background:#05080f;font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;color:var(--text)}
+.card{width:1400px;background:var(--bg);position:relative;overflow:hidden;margin-bottom:40px}
+svg{display:block}
+text{font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{fill:var(--mute)}
+.mono{font-family:"JetBrains Mono","DejaVu Sans Mono",Menlo,monospace}
+</style></head><body>
+
+<!-- 1 HERO -->
+<div class="card" id="hero" style="height:700px">
+<svg width="1400" height="700" viewBox="0 0 1400 700">
+ <defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#15223a" stroke-width="1"/></pattern>
+  <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93a3bb"/></marker>
+ </defs>
+ <rect width="1400" height="700" fill="url(#grid)"/>
+ <text x="70" y="110" font-size="26" font-weight="600" style="fill:#2dd4bf;letter-spacing:3px">SOC INCIDENT RESPONSE PIPELINE</text>
+ <text x="70" y="195" font-size="54" font-weight="800">An allowlist, not a</text>
+ <text x="70" y="265" font-size="54" font-weight="800" style="fill:#2dd4bf">blocklist, for alerts.</text>
+ <text x="70" y="330" font-size="24" class="m">cli.py --redact: what leaves your laptop before an alert</text>
+ <text x="70" y="366" font-size="24" class="m">goes into a bug report, a corpus, or a public issue.</text>
+ <g font-size="20" font-weight="600">
+  <rect x="70" y="430" width="150" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="145" y="461" text-anchor="middle">file_hash</text>
+  <rect x="236" y="430" width="140" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="306" y="461" text-anchor="middle">src_ip</text>
+  <rect x="70" y="490" width="150" height="46" rx="23" fill="#0f2a2a" stroke="#2dd4bf"/><text x="145" y="521" text-anchor="middle" style="fill:#2dd4bf">user</text>
+  <rect x="236" y="490" width="150" height="46" rx="23" fill="#0f2a2a" stroke="#2dd4bf"/><text x="311" y="521" text-anchor="middle" style="fill:#2dd4bf">host</text>
+  <rect x="70" y="550" width="230" height="46" rx="23" fill="#2a1416" stroke="#f87171"/><text x="185" y="581" text-anchor="middle" style="fill:#f87171">command_line</text>
+ </g>
+ <rect x="70" y="624" width="14" height="14" fill="#111b30" stroke="#26364f"/>
+ <text x="94" y="636" font-size="18" class="m">kept (indicator)</text>
+ <rect x="300" y="624" width="14" height="14" fill="#0f2a2a" stroke="#2dd4bf"/>
+ <text x="324" y="636" font-size="18" class="m">tokenized (HMAC)</text>
+ <rect x="545" y="624" width="14" height="14" fill="#2a1416" stroke="#f87171"/>
+ <text x="569" y="636" font-size="18" class="m">dropped (not on the allowlist)</text>
+ <!-- right: gate -->
+ <path d="M1060 160 L1180 210 L1180 440 C1180 500 1130 540 1060 565 C990 540 940 500 940 440 L940 210 Z" fill="#111b30" stroke="url(#g1)" stroke-width="5"/>
+ <text x="1060" y="330" font-size="30" font-weight="800" text-anchor="middle" style="fill:#2dd4bf">SAFE_FIELDS</text>
+ <text x="1060" y="368" font-size="20" text-anchor="middle" class="m">+ HMAC tokens</text>
+ <text x="1060" y="400" font-size="20" text-anchor="middle" class="m">keyed to REDACT_SALT</text>
+ <g stroke="#93a3bb" stroke-width="2.5" fill="none" marker-end="url(#ah)">
+  <path d="M300 453 C500 453 700 420 940 390"/>
+  <path d="M386 513 C560 513 760 450 940 410"/>
+  <path d="M300 573 C560 573 760 500 900 460" stroke="#f87171" marker-end=""/>
+ </g>
+ <path d="M300 573 L540 573" stroke="#f87171" stroke-width="2.5" fill="none"/>
+ <circle cx="560" cy="573" r="14" fill="none" stroke="#f87171" stroke-width="3"/>
+ <path d="M551 564 L569 582 M569 564 L551 582" stroke="#f87171" stroke-width="3"/>
+ <text x="600" y="580" font-size="18" class="m">unknown field, dropped before it reaches the gate</text>
+</svg></div>
+
+<!-- 2 FLOW -->
+<div class="card" id="flow" style="height:740px">
+<svg width="1400" height="740" viewBox="0 0 1400 740">
+ <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93a3bb"/></marker>
+ <marker id="a2r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker></defs>
+ <text x="60" y="56" font-size="34" font-weight="800">Four field types, four different rules</text>
+ <text x="60" y="92" font-size="21" class="m">src/socpipeline/redact.py: every key in the alert dict hits one branch below</text>
+ <rect x="60" y="330" width="210" height="90" rx="14" fill="#111b30" stroke="#26364f"/><text x="165" y="368" font-size="20" font-weight="700" text-anchor="middle">alert dict</text><text x="165" y="396" font-size="16" class="m" text-anchor="middle">one key at a time</text>
+ <g font-size="19" font-weight="700">
+  <rect x="420" y="150" width="430" height="84" rx="14" fill="#111b30" stroke="#26364f"/>
+  <text x="446" y="186">SAFE_FIELDS</text><text x="446" y="214" font-size="16" font-weight="400" class="m">rule_name, file_hash, process_name...</text>
+  <text x="890" y="198" style="fill:#93a3bb" font-weight="400" font-size="17">pass through unchanged</text>
+
+  <rect x="420" y="248" width="430" height="84" rx="14" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="446" y="284" style="fill:#2dd4bf">PSEUDONYMISED_FIELDS</text><text x="446" y="312" font-size="16" font-weight="400" class="m">user, host</text>
+  <text x="890" y="284" style="fill:#2dd4bf" font-weight="400" font-size="17">HMAC token, stable</text><text x="890" y="306" style="fill:#2dd4bf" font-weight="400" font-size="17">per salt</text>
+
+  <rect x="420" y="346" width="430" height="104" rx="14" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="446" y="381">IP_FIELDS</text><text x="446" y="409" font-size="16" font-weight="400" class="m">src_ip, dest_ip</text>
+  <text x="890" y="374" style="fill:#4ade80" font-weight="400" font-size="17">public -&gt; kept (indicator)</text>
+  <text x="890" y="400" style="fill:#2dd4bf" font-weight="400" font-size="17">private -&gt; HMAC token</text>
+
+  <rect x="420" y="464" width="430" height="84" rx="14" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="446" y="500">file_path</text><text x="446" y="528" font-size="16" font-weight="400" class="m">regex over \Users\&lt;name&gt; or /home/&lt;name&gt;</text>
+  <text x="890" y="494" style="fill:#2dd4bf" font-weight="400" font-size="17">profile segment swapped,</text><text x="890" y="516" style="fill:#2dd4bf" font-weight="400" font-size="17">same token as user</text>
+
+  <rect x="420" y="562" width="430" height="84" rx="14" fill="#2a1416" stroke="#f87171" stroke-width="2.5"/>
+  <text x="446" y="598" style="fill:#f87171">anything else</text><text x="446" y="626" font-size="16" font-weight="400" class="m">command_line, URLs, registry values</text>
+  <text x="890" y="610" style="fill:#f87171" font-weight="400" font-size="17">dropped, not emitted</text>
+ </g>
+ <g stroke="#93a3bb" stroke-width="2.5" fill="none" marker-end="url(#a2)">
+  <path d="M270 355 C340 355 350 192 420 192"/>
+  <path d="M270 368 C340 368 350 290 420 290"/>
+  <path d="M270 378 C340 378 350 398 420 398"/>
+  <path d="M270 390 C340 390 350 506 420 506"/>
+ </g>
+ <path d="M270 402 C340 402 350 604 420 604" stroke="#f87171" stroke-width="2.5" fill="none" marker-end="url(#a2r)"/>
+ <text x="60" y="690" font-size="18" class="m">Same salt in, same token out: one user maps to one token across a whole corpus, but the token cannot be reversed without the salt.</text>
+</svg></div>
+
+<!-- 3 FIELDS TABLE (real captured output) -->
+<div class="card" id="fields" style="height:640px">
+<svg width="1400" height="640" viewBox="0 0 1400 640">
+ <text x="60" y="68" font-size="34" font-weight="800">Real output: redacting the bundled sample alert</text>
+ <text x="60" y="104" font-size="21" class="m">with two extra fields added to prove the allowlist, not the exception list, does the work</text>
+ <g font-size="19">
+  <text x="60" y="160" font-weight="700" class="m">FIELD</text><text x="420" y="160" font-weight="700" class="m">INPUT VALUE</text><text x="900" y="160" font-weight="700" class="m">AFTER --redact</text>
+ </g>
+ <line x1="60" y1="178" x2="1340" y2="178" stroke="#26364f" stroke-width="2"/>
+ <g font-size="19" class="mono">
+  <text x="60" y="216">host</text><text x="420" y="216" class="m">WKS-FIN-0231</text><text x="900" y="216" style="fill:#2dd4bf">host-35f7a3cd02</text>
+  <text x="60" y="254">user</text><text x="420" y="254" class="m">j.alvarez</text><text x="900" y="254" style="fill:#2dd4bf">user-b27d8aea6c</text>
+  <text x="60" y="292">dest_ip</text><text x="420" y="292" class="m">10.12.4.18 (private)</text><text x="900" y="292" style="fill:#2dd4bf">ip-83cda6ffe5</text>
+  <text x="60" y="330">src_ip</text><text x="420" y="330" class="m">185.220.101.45 (public)</text><text x="900" y="330" style="fill:#4ade80">185.220.101.45 (unchanged)</text>
+  <text x="60" y="368">file_hash</text><text x="420" y="368" class="m">275a021b...51fd0</text><text x="900" y="368" style="fill:#4ade80">275a021b...51fd0 (unchanged)</text>
+  <text x="60" y="406">file_path</text><text x="420" y="406" class="m" font-size="16">C:\Users\j.alvarez\AppData\...</text><text x="900" y="406" style="fill:#2dd4bf" font-size="16">C:\Users\user-b27d8aea6c\AppData\...</text>
+  <text x="60" y="450">command_line</text><text x="420" y="450" class="m" font-size="16">powershell -enc ... --password hunter2</text><text x="900" y="450" style="fill:#f87171">field dropped entirely</text>
+  <text x="60" y="488">registry_value</text><text x="420" y="488" class="m" font-size="16">HKCU\...\api_token=sk-live-abc123</text><text x="900" y="488" style="fill:#f87171">field dropped entirely</text>
+ </g>
+ <line x1="60" y1="508" x2="1340" y2="508" stroke="#26364f" stroke-width="2"/>
+ <rect x="60" y="540" width="640" height="70" rx="12" fill="#2a1416" stroke="#f87171"/>
+ <text x="84" y="582" font-size="21" font-weight="700" style="fill:#f87171">"hunter2" in output? False</text>
+ <rect x="720" y="540" width="640" height="70" rx="12" fill="#2a1416" stroke="#f87171"/>
+ <text x="744" y="582" font-size="21" font-weight="700" style="fill:#f87171">"sk-live-abc123" in output? False</text>
+</svg></div>
+
+<!-- 4 TEST STATS -->
+<div class="card" id="stats" style="height:560px">
+<svg width="1400" height="560" viewBox="0 0 1400 560">
+ <text x="60" y="68" font-size="34" font-weight="800">Run just now, against unchanged main</text>
+ <text x="60" y="104" font-size="21" class="m">main is still d4df8bf, the same commit as last week's post: 38 days with no human commit</text>
+ <g font-size="22">
+  <rect x="60" y="150" width="310" height="150" rx="14" fill="#111b30" stroke="#26364f"/>
+  <text x="86" y="196" class="m" font-size="18">pytest tests/ -v</text><text x="86" y="252" font-size="46" font-weight="800">33 passed</text>
+  <rect x="400" y="150" width="310" height="150" rx="14" fill="#0f2a2a" stroke="#2dd4bf"/>
+  <text x="426" y="196" class="m" font-size="18">of which, test_redact.py</text><text x="426" y="252" font-size="46" font-weight="800" style="fill:#2dd4bf">6 passed</text>
+  <rect x="740" y="150" width="310" height="150" rx="14" fill="#111b30" stroke="#26364f"/>
+  <text x="766" y="196" class="m" font-size="18">ruff check .</text><text x="766" y="252" font-size="34" font-weight="800" style="fill:#4ade80">all checks passed</text>
+  <rect x="1080" y="150" width="260" height="150" rx="14" fill="#111b30" stroke="#26364f"/>
+  <text x="1106" y="196" class="m" font-size="18">Dependabot, this week</text><text x="1106" y="252" font-size="46" font-weight="800" style="fill:#fbbf24">4 new PRs</text>
+ </g>
+ <text x="60" y="360" font-size="20" class="m">Same 33/33 as every post since Oct 9: nothing in src/ has regressed because nothing in src/ has changed.</text>
+ <rect x="60" y="400" width="1280" height="110" rx="14" fill="#111b30" stroke="#26364f"/>
+ <text x="86" y="440" font-size="19" class="mono" style="fill:#2dd4bf">REDACT_SALT=&lt;64 hex chars&gt; python cli.py --alert examples/sample_splunk_alert.json --dry-run --redact</text>
+ <text x="86" y="478" font-size="18" class="m">Without REDACT_SALT set, the CLI still runs: it falls back to a random per-run salt and warns that tokens will not match across runs.</text>
+</svg></div>
+
+</body></html>
