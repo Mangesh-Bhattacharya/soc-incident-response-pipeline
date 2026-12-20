@@ -1,0 +1,170 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--bg:#0b1220;--panel:#111b30;--line:#26364f;--text:#e8edf5;--mute:#93a3bb;--teal:#2dd4bf;--blue:#60a5fa;--red:#f87171;--amber:#fbbf24;--green:#4ade80}
+*{box-sizing:border-box;margin:0}
+body{background:#05080f;font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;color:var(--text)}
+.card{width:1400px;background:var(--bg);position:relative;overflow:hidden;margin-bottom:40px}
+svg{display:block}
+text{font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+.m{fill:var(--mute)}
+.mono{font-family:"JetBrains Mono","DejaVu Sans Mono",Menlo,monospace}
+</style></head><body>
+
+<!-- 1 HERO -->
+<div class="card" id="hero" style="height:700px">
+<svg width="1400" height="700" viewBox="0 0 1400 700">
+ <defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#15223a" stroke-width="1"/></pattern>
+ </defs>
+ <rect width="1400" height="700" fill="url(#grid)"/>
+ <text x="70" y="110" font-size="24" font-weight="600" style="fill:#2dd4bf;letter-spacing:3px">SOC INCIDENT RESPONSE PIPELINE</text>
+ <text x="70" y="195" font-size="52" font-weight="800">The Docker build was</text>
+ <text x="70" y="262" font-size="52" font-weight="800" style="fill:#2dd4bf">quietly broken.</text>
+ <text x="70" y="330" font-size="24" class="m">One Node version below Vite 8's floor. npm never</text>
+ <text x="70" y="365" font-size="24" class="m">errored &#8212; it just skipped the dependency it needed.</text>
+
+ <!-- broken vs fixed chips -->
+ <g font-size="18" font-weight="700">
+  <rect x="70" y="420" width="300" height="56" rx="28" fill="#3a1414" stroke="#f87171" stroke-width="2"/>
+  <circle cx="98" cy="448" r="7" fill="#f87171"/>
+  <text x="118" y="455">Node 20.18 &#8212; build fails</text>
+
+  <rect x="400" y="420" width="46" height="56" rx="10" fill="none"/>
+  <text x="423" y="458" font-size="26" text-anchor="middle" class="m">&#8594;</text>
+
+  <rect x="470" y="420" width="300" height="56" rx="28" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="498" cy="448" r="7" fill="#2dd4bf"/>
+  <text x="518" y="455">Node 24 + npm ci &#8212; fixed</text>
+ </g>
+
+ <!-- right side: broken->fixed build icon -->
+ <path d="M1180 170 L1270 200 L1270 300 C1270 350 1235 380 1180 400 C1125 380 1090 350 1090 300 L1090 200 Z" fill="#111b30" stroke="url(#g1)" stroke-width="5"/>
+ <path d="M1140 280 L1170 312 L1230 240" stroke="#2dd4bf" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="1180" y="440" font-size="18" text-anchor="middle" class="m">34 tests passing</text>
+
+ <g font-size="20" font-weight="600" text-anchor="middle">
+  <rect x="1030" y="480" width="150" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="1105" y="509">Docker</text>
+  <rect x="1200" y="480" width="150" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="1275" y="509">npm</text>
+  <rect x="1030" y="536" width="150" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="1105" y="565">nginx</text>
+  <rect x="1200" y="536" width="150" height="46" rx="23" fill="#111b30" stroke="#26364f"/><text x="1275" y="565">Vite</text>
+ </g>
+ <text x="70" y="650" font-size="19" class="m">github.com/Mangesh-Bhattacharya/soc-incident-response-pipeline</text>
+</svg></div>
+
+<!-- 2 BUILD FLOW -->
+<div class="card" id="buildflow" style="height:560px">
+<svg width="1400" height="560" viewBox="0 0 1400 560">
+ <defs><marker id="af" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93a3bb"/></marker></defs>
+ <text x="60" y="64" font-size="32" font-weight="800">Same bug, two paths through it</text>
+ <text x="60" y="98" font-size="20" class="m">PR #90, merged Dec 1, 2026 &#8212; root cause confirmed by inspecting node_modules in the broken image</text>
+
+ <!-- row 1: broken (red) -->
+ <g font-size="19" font-weight="700">
+  <rect x="60" y="140" width="250" height="90" rx="12" fill="#111b30" stroke="#26364f" stroke-width="2"/>
+  <text x="80" y="178" font-size="17" class="m">Dockerfile pins</text>
+  <text x="80" y="206">node:20.18-bookworm</text>
+  <line x1="310" y1="185" x2="380" y2="185" stroke="#f87171" stroke-width="3" marker-end="url(#af)"/>
+
+  <rect x="390" y="140" width="290" height="90" rx="12" fill="#3a1414" stroke="#f87171" stroke-width="2.5"/>
+  <text x="410" y="178" font-size="17" style="fill:#f87171">Below Vite 8 floor</text>
+  <text x="410" y="206" font-size="17">(needs ^20.19 / &gt;=22.12)</text>
+  <line x1="680" y1="185" x2="750" y2="185" stroke="#f87171" stroke-width="3" marker-end="url(#af)"/>
+
+  <rect x="760" y="140" width="290" height="90" rx="12" fill="#3a1414" stroke="#f87171" stroke-width="2.5"/>
+  <text x="780" y="178" font-size="17" style="fill:#f87171">npm skips the optional</text>
+  <text x="780" y="206" font-size="17">@rolldown/binding-* dep</text>
+  <line x1="1050" y1="185" x2="1120" y2="185" stroke="#f87171" stroke-width="3" marker-end="url(#af)"/>
+
+  <rect x="1130" y="140" width="220" height="90" rx="12" fill="#3a1414" stroke="#f87171" stroke-width="2.5"/>
+  <text x="1150" y="178" font-size="17" style="fill:#f87171">Build fails,</text>
+  <text x="1150" y="206" font-size="17" style="fill:#f87171">CI docker job red</text>
+ </g>
+
+ <!-- row 2: fixed (teal) -->
+ <g font-size="19" font-weight="700">
+  <rect x="60" y="340" width="250" height="90" rx="12" fill="#111b30" stroke="#26364f" stroke-width="2"/>
+  <text x="80" y="378" font-size="17" class="m">Dockerfile pins</text>
+  <text x="80" y="406">node:24.23-bookworm</text>
+  <line x1="310" y1="385" x2="380" y2="385" stroke="#2dd4bf" stroke-width="3" marker-end="url(#af)"/>
+
+  <rect x="390" y="340" width="290" height="90" rx="12" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="410" y="378" font-size="17" style="fill:#2dd4bf">engines + engine-strict</text>
+  <text x="410" y="406" font-size="17">guards the floor</text>
+  <line x1="680" y1="385" x2="750" y2="385" stroke="#2dd4bf" stroke-width="3" marker-end="url(#af)"/>
+
+  <rect x="760" y="340" width="290" height="90" rx="12" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="780" y="378" font-size="17" style="fill:#2dd4bf">npm ci resolves the</text>
+  <text x="780" y="406" font-size="17">right binding from lockfile</text>
+  <line x1="1050" y1="385" x2="1120" y2="385" stroke="#2dd4bf" stroke-width="3" marker-end="url(#af)"/>
+
+  <rect x="1130" y="340" width="220" height="90" rx="12" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="1150" y="378" font-size="17" style="fill:#2dd4bf">Build succeeds,</text>
+  <text x="1150" y="406" font-size="17" style="fill:#2dd4bf">CI docker job green</text>
+ </g>
+ <text x="60" y="500" font-size="18" class="m">Verified locally on Node 22.23.5 too: "npm ci" added 36 packages in 2s, "npm run build" finished in 247ms.</text>
+</svg></div>
+
+<!-- 3 CI MATRIX -->
+<div class="card" id="cimatrix" style="height:560px">
+<svg width="1400" height="560" viewBox="0 0 1400 560">
+ <text x="60" y="64" font-size="32" font-weight="800">Every CI job, read from the merge commit</text>
+ <text x="60" y="98" font-size="20" class="m">gh api repos/.../commits/69cc22b/check-runs &#8212; not a badge, the live check-run list</text>
+ <g id="checks"></g>
+ <text x="60" y="520" font-size="18" class="m">8 distinct jobs shown (5 Dependabot and 1 skipped scheduled-notify check omitted for space), all passing.</text>
+</svg></div>
+
+<!-- 4 TEST STATS -->
+<div class="card" id="teststats" style="height:520px">
+<svg width="1400" height="520" viewBox="0 0 1400 520">
+ <text x="60" y="70" font-size="36" font-weight="800">34 tests, one of them watching the UI</text>
+ <text x="60" y="108" font-size="22" class="m">pytest tests/ -v, run just now against this PR's code &#8212; no network, no live API keys</text>
+
+ <g font-size="22">
+  <rect x="60" y="160" width="400" height="190" rx="14" fill="#0f2a2a" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="86" y="204" class="m" font-size="19">Full suite</text>
+  <text x="86" y="270" font-size="52" font-weight="800" style="fill:#2dd4bf">34</text>
+  <text x="170" y="270" font-size="22" class="m">passed</text>
+  <text x="86" y="312" font-size="18" class="m">8 files: scoring, pipeline, redact,</text>
+  <text x="86" y="336" font-size="18" class="m">calibration, abuseipdb, virustotal, api +1</text>
+
+  <rect x="500" y="160" width="400" height="190" rx="14" fill="#111b30" stroke="#60a5fa" stroke-width="2.5"/>
+  <text x="526" y="204" class="m" font-size="19">New this PR</text>
+  <text x="526" y="270" font-size="52" font-weight="800" style="fill:#60a5fa">1</text>
+  <text x="580" y="270" font-size="22" class="m">file</text>
+  <text x="526" y="312" font-size="18" class="m">test_dashboard_claims.py &#8212;</text>
+  <text x="526" y="336" font-size="18" class="m">badge count must equal real count</text>
+
+  <rect x="940" y="160" width="400" height="190" rx="14" fill="#111b30" stroke="#26364f"/>
+  <text x="966" y="204" class="m" font-size="19">Badge before this PR</text>
+  <text x="966" y="270" font-size="52" font-weight="800" style="fill:#f87171">19</text>
+  <text x="1040" y="270" font-size="22" class="m">hardcoded, stale</text>
+  <text x="966" y="312" font-size="18" class="m">real count had already moved</text>
+  <text x="966" y="336" font-size="18" class="m">to 33, then 34</text>
+ </g>
+ <text x="60" y="420" font-size="19" class="m">Numbers come straight from running the suite, not from a changelog.</text>
+</svg></div>
+
+<script>
+const checks = [
+ ["lint","pass"],["test (3.10)","pass"],["test (3.11)","pass"],["test (3.12)","pass"],
+ ["dashboard","pass"],["docker","pass"],["CodeQL python","pass"],["CodeQL js/ts","pass"]
+];
+const g=document.getElementById('checks');const NS="http://www.w3.org/2000/svg";
+const cols=4,cw=320,ch=150,x0=60,y0=140,gx=20,gy=20;
+function el(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+checks.forEach((c,i)=>{
+ const col=i%cols,row=Math.floor(i/cols);
+ const x=x0+col*(cw+gx),y=y0+row*(ch+gy);
+ const rc=el('rect',{x,y,width:cw,height:ch,rx:14,fill:'#0f2a2a',stroke:'#2dd4bf','stroke-width':2.5});
+ g.appendChild(rc);
+ const circ=el('circle',{cx:x+36,cy:y+46,r:16,fill:'#0f3a36',stroke:'#2dd4bf','stroke-width':3});
+ g.appendChild(circ);
+ const check=el('path',{d:`M${x+28} ${y+46} L${x+34} ${y+52} L${x+46} ${y+36}`,stroke:'#2dd4bf','stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
+ g.appendChild(check);
+ const t1=el('text',{x:x+64,y:y+52,'font-size':22,'font-weight':700});t1.textContent=c[0];g.appendChild(t1);
+ const t2=el('text',{x:x+24,y:y+100,'font-size':17});t2.setAttribute('class','m');t2.textContent='success';g.appendChild(t2);
+});
+</script>
+</body></html>
