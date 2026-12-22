@@ -107,8 +107,8 @@ def score_alert(
         enrichment_errors.append(f"AbuseIPDB: {abuse_result.error}")
 
     if vt_result and vt_result.found:
-        malicious_points = min(vt_result.malicious * 6, 60)
-        suspicious_points = min(vt_result.suspicious * 2, 10)
+        malicious_points = min(max(vt_result.malicious, 0) * 6, 60)
+        suspicious_points = min(max(vt_result.suspicious, 0) * 2, 10)
         if malicious_points:
             score += malicious_points
             reasons.append(
@@ -120,7 +120,7 @@ def score_alert(
             reasons.append(f"VirusTotal: {vt_result.suspicious} engines flagged the hash as suspicious")
 
     if abuse_result and abuse_result.found:
-        abuse_points = round(abuse_result.abuse_confidence_score * 0.5)
+        abuse_points = round(min(max(abuse_result.abuse_confidence_score, 0), 100) * 0.5)
         if abuse_points:
             score += abuse_points
             reasons.append(
@@ -131,7 +131,7 @@ def score_alert(
             score += 10
             reasons.append(f"AbuseIPDB: {abuse_result.ip_address} is a known Tor exit node")
 
-    score = min(score, 100)
+    score = min(max(score, 0), 100)  # documented 0-100 range, whatever enrichment returned
     if enrichment_errors:
         reasons.append(
             "Enrichment incomplete, score reflects partial evidence and needs analyst review: "

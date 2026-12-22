@@ -28,7 +28,7 @@ when the alert fires.
     "host": "WKS-FIN-0231",
     "user": "j.alvarez",
     "src_ip": "185.220.101.45",
-    "file_hash": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0",
+    "file_hash": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
     "rule_name": "Suspicious File Write"
   }
 }
