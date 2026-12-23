@@ -46,7 +46,7 @@ export default function Hero({ onWatch, hasRun, isRunning, autoPlaying }: HeroPr
           <span>live scenarios</span>
         </div>
         <div className="hero-stat">
-          <strong>34</strong>
+          <strong>41</strong>
           <span>tests passing</span>
         </div>
         <div className="hero-stat">

@@ -91,3 +91,13 @@ def test_partial_failure_keeps_surviving_evidence_and_priority():
     assert result.severity == Severity.HIGH
     assert result.jira_priority == "High"  # real evidence outranks the failure default
     assert result.enrichment_failed is True
+
+
+def test_score_stays_within_documented_range():
+    # Defence in depth: even a hand-built result with impossible values
+    # cannot push the score below 0 (suppressed INFO) or above 100.
+    vt = VirusTotalResult(file_hash="abc123", found=True, malicious=-100, suspicious=-5)
+    abuse = AbuseIPDBResult(ip_address="1.2.3.4", found=True, abuse_confidence_score=-100)
+    assert score_alert(vt_result=vt, abuse_result=abuse).score == 0
+    abuse_high = AbuseIPDBResult(ip_address="1.2.3.4", found=True, abuse_confidence_score=10_000, is_tor=True)
+    assert score_alert(abuse_result=abuse_high).score == 60

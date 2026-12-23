@@ -112,7 +112,7 @@ Pseudonymises users, hostnames, private IPs, and the profile directory in file p
 
 Stated plainly, because finding these in week two is worse than reading them now. Each one is also a good contribution, see [Contributing](#contributing).
 
-**Enrichment failure fails closed, with a coarse priority.** A lookup that errors (HTTP 429, timeout, missing API key) is distinct from one that returns "not found". `score_alert` records it in `enrichment_errors`, and any alert with a failed lookup gets a ticket regardless of score, at `Medium` unless surviving evidence already scores higher. The reason line names which source failed. A genuine 404 from VirusTotal (hash never seen) still counts as a clean negative:
+**Enrichment failure fails closed, with a coarse priority.** A lookup that errors (HTTP 429, timeout, missing API key, a malformed 200 response, or an indicator that is not a valid MD5/SHA1/SHA256 digest or IP address) is distinct from one that returns "not found". `score_alert` records it in `enrichment_errors`, and any alert with a failed lookup gets a ticket regardless of score, at `Medium` unless surviving evidence already scores higher. The reason line names which source failed. A genuine 404 from VirusTotal (hash never seen) still counts as a clean negative:
 
 ```
 Rate limited (HTTP 429)     score=  0  INFO  ticket=True   priority=Medium
