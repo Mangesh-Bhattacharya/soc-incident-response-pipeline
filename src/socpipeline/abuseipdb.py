@@ -44,6 +44,9 @@ def check_ip(ip_address: str, api_key: str | None = None, max_age_days: int = 90
     if not api_key:
         return AbuseIPDBResult(ip_address=ip_address, found=False, error="ABUSEIPDB_API_KEY not configured")
     try:
+        # ipaddress also accepts ints (and bools), so insist on a string first.
+        if not isinstance(ip_address, str):
+            raise TypeError
         ipaddress.ip_address(ip_address)
     except (ValueError, TypeError):
         return AbuseIPDBResult(ip_address=ip_address, found=False, error="src_ip is not a valid IP address")
@@ -69,10 +72,11 @@ def check_ip(ip_address: str, api_key: str | None = None, max_age_days: int = 90
         body = response.json()
     except ValueError:
         return AbuseIPDBResult(ip_address=ip_address, found=False, error="AbuseIPDB returned invalid JSON")
-    data = body.get("data", {}) if isinstance(body, dict) else None
-    if not isinstance(data, dict):
+    data = body.get("data") if isinstance(body, dict) else None
+    # A missing data block or score would otherwise default to 0, a clean verdict.
+    if not isinstance(data, dict) or "abuseConfidenceScore" not in data:
         return AbuseIPDBResult(ip_address=ip_address, found=False, error="AbuseIPDB returned a malformed payload")
-    confidence = data.get("abuseConfidenceScore", 0)
+    confidence = data.get("abuseConfidenceScore")
     total_reports = data.get("totalReports", 0)
     is_tor = data.get("isTor", False)
     if (

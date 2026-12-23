@@ -63,6 +63,12 @@ def test_malformed_payload_is_an_error_not_a_clean_verdict(mock_get):
         {"data": {"attributes": {"last_analysis_stats": {"malicious": "58"}}}},
         {"data": {"attributes": {"last_analysis_stats": {"malicious": -100}}}},
         {"data": {"attributes": {"last_analysis_stats": {"malicious": True}}}},
+        {},
+        {"data": None},
+        {"data": []},
+        {"data": {"attributes": {}}},
+        {"data": {"attributes": {"last_analysis_stats": {}}}},
+        {"data": {"attributes": {"last_analysis_stats": {"malicious": 0, "suspicious": 0}}}},
     ):
         mock_response = MagicMock()
         mock_response.status_code = 200

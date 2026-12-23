@@ -85,9 +85,13 @@ def check_file_hash(file_hash: str, api_key: str | None = None) -> VirusTotalRes
         body = response.json()
     except ValueError:
         return VirusTotalResult(file_hash=file_hash, found=False, error="VirusTotal returned invalid JSON")
-    payload = body.get("data", {}).get("attributes", {}) if isinstance(body, dict) else None
-    stats = payload.get("last_analysis_stats", {}) if isinstance(payload, dict) else None
-    counts = [stats.get(name, 0) for name in ("malicious", "suspicious", "harmless", "undetected")] if isinstance(stats, dict) else []
+    # Every level must be present and a dict: a missing or empty stats block
+    # would otherwise default to zero detections, i.e. a silent clean verdict.
+    data = body.get("data") if isinstance(body, dict) else None
+    payload = data.get("attributes") if isinstance(data, dict) else None
+    stats = payload.get("last_analysis_stats") if isinstance(payload, dict) else None
+    count_keys = ("malicious", "suspicious", "harmless", "undetected")
+    counts = [stats.get(name) for name in count_keys] if isinstance(stats, dict) else []
     reputation = payload.get("reputation", 0) if isinstance(payload, dict) else None
     type_description = payload.get("type_description") if isinstance(payload, dict) else None
     if (

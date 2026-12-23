@@ -49,9 +49,10 @@ def test_http_error_surfaces_as_not_found(mock_get):
 
 @patch("socpipeline.abuseipdb.requests.get")
 def test_invalid_ip_never_reaches_the_api(mock_get):
-    result = check_ip("not-an-ip", api_key="test-key")
-    assert result.found is False
-    assert "not a valid IP" in result.error
+    for bad in ("not-an-ip", 16909060, True):
+        result = check_ip(bad, api_key="test-key")
+        assert result.found is False
+        assert "not a valid IP" in result.error
     mock_get.assert_not_called()
 
 
@@ -63,6 +64,10 @@ def test_malformed_payload_is_an_error_not_a_clean_verdict(mock_get):
         {"data": {"abuseConfidenceScore": 101}},
         {"data": {"abuseConfidenceScore": "92"}},
         {"data": {"abuseConfidenceScore": 92, "isTor": "yes"}},
+        {},
+        {"data": None},
+        {"data": {}},
+        {"data": {"totalReports": 3}},
     ):
         mock_response = MagicMock()
         mock_response.status_code = 200
